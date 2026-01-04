@@ -1,0 +1,12 @@
+services:
+  db:
+    image: postgres:latest
+    container_name: bank-postgres
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: secret_password
+      POSTGRES_DB: bank_db
+    ports:
+      - "5432:5432"
